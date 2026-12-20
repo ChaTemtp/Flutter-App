@@ -143,6 +143,7 @@ flutter run         # รันแอป (ต่อมือถือหรื�
 flutter run --dart-define=PREVIEW_THEME=busy   # ธีมแดง
 flutter run --dart-define=PREVIEW_THEME=calm   # ธีมเขียว
 ```
+หรือสามารถโหลดไฟล์ app-release.apk ได้เลย 
 
 > **สำคัญ:** เปิดโปรเจกต์ใน Android Studio จาก **โฟลเดอร์หลัก `untitled2`** เท่านั้น ห้ามเปิดโฟลเดอร์ย่อย (เช่น `android/` หรือ `lib/`) เป็นโปรเจกต์แยก
 
