@@ -2,7 +2,39 @@
 
 แอปพลิเคชันมือถือสำหรับนักศึกษา พัฒนาด้วย **Flutter** ใช้จัดการรายวิชา ตารางเรียน และงานที่ต้องส่งได้ในที่เดียว มีแจ้งเตือนก่อนกำหนดส่ง สำรอง/กู้คืนข้อมูลได้ และธีมสีที่เปลี่ยนตามจำนวนงานค้าง ข้อมูลทั้งหมดเก็บในเครื่อง ใช้งานได้แบบ offline
 
-> โปรเจกต์นี้เป็นมินิโปรเจกต์ในรายวิชา Mobile Development
+> มินิโปรเจกต์รายวิชา **C3-405 Mobile Devices Application Design and Development** ภาคเรียนที่ 1/2569 มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา เชียงใหม่
+
+---
+
+## 📸 ภาพตัวอย่างแอป
+
+### หน้าแรก — ธีมเปลี่ยนตามจำนวนงานค้าง
+
+| งานค้างไม่เกิน 5 ชิ้น 🌿 | งานค้างเกิน 5 ชิ้น 🔥 |
+|:---:|:---:|
+| <img src="screenshots/home_calm.png" width="250"> | <img src="screenshots/home_busy.png" width="250"> |
+
+### ตารางเรียน
+
+| แบบตารางทั้งสัปดาห์ | แบบรายวัน | รายละเอียดคาบ |
+|:---:|:---:|:---:|
+| <img src="screenshots/schedule_grid.png" width="230"> | <img src="screenshots/schedule_day.png" width="230"> | <img src="screenshots/class_detail.png" width="230"> |
+
+### รายวิชา
+
+| รายวิชาทั้งหมด | ฟอร์มเพิ่มวิชา + ลงตารางเรียน |
+|:---:|:---:|
+| <img src="screenshots/courses.png" width="250"> | <img src="screenshots/course_form.png" width="250"> |
+
+### งานที่สั่ง
+
+| ธีมเขียว | ธีมแดง | ฟอร์มเพิ่มงาน |
+|:---:|:---:|:---:|
+| <img src="screenshots/tasks_calm.png" width="230"> | <img src="screenshots/tasks_busy.png" width="230"> | <img src="screenshots/task_form.png" width="230"> |
+
+### โปรไฟล์ แจ้งเตือน และสำรองข้อมูล
+
+<img src="screenshots/profile.png" width="250">
 
 ---
 
@@ -127,7 +159,6 @@ Screen / Widgets  ⇄  StudyProvider  ⇄  DatabaseHelper  ⇄  SQLite
 - Android Studio พร้อม plugin **Flutter** และ **Dart**
 - Android SDK Platform 37 (ติดตั้งที่ *Settings → Languages & Frameworks → Android SDK*)
 - JDK 17
-- หรือโหลด app-release.apk ได้เลย
 
 ### ขั้นตอน
 
@@ -144,13 +175,25 @@ flutter run         # รันแอป (ต่อมือถือหรื�
 flutter run --dart-define=PREVIEW_THEME=busy   # ธีมแดง
 flutter run --dart-define=PREVIEW_THEME=calm   # ธีมเขียว
 ```
-หรือสามารถโหลดไฟล์ app-release.apk ได้เลย 
 
 > **สำคัญ:** เปิดโปรเจกต์ใน Android Studio จาก **โฟลเดอร์หลัก `untitled2`** เท่านั้น ห้ามเปิดโฟลเดอร์ย่อย (เช่น `android/` หรือ `lib/`) เป็นโปรเจกต์แยก
 
 ---
 
+## 🧩 ปัญหาที่พบบ่อย
 
+| อาการ | วิธีแก้ |
+|---|---|
+| `Failed to find target with hash string 'android-37'` | ติดตั้ง Android SDK Platform 37 ใน SDK Manager |
+| JVM target / Java version ไม่ตรงกัน | ตั้ง Java และ Kotlin เป็น 17 ใน `android/app/build.gradle.kts` |
+| error เกี่ยวกับ desugaring | เปิด `isCoreLibraryDesugaringEnabled = true` (จำเป็นสำหรับ `flutter_local_notifications`) |
+| build แปลก ๆ หลังย้ายเครื่อง | `flutter clean` แล้ว `flutter pub get` |
+| WARNING เรื่อง Kotlin Gradle Plugin / `flutter_timezone` | เป็นแค่คำเตือน ยัง build ได้ปกติ |
+| ไม่มีแจ้งเตือนขึ้น | อนุญาตการแจ้งเตือนของแอปในการตั้งค่าเครื่อง แล้วกด "ทดสอบการแจ้งเตือน" ในหน้าโปรไฟล์ |
 
 ---
 
+## 👥 ผู้พัฒนา
+
+- นายไตรภพ ก๋องใจ
+- นายนัฐพงศ์ รอดอินทร์
