@@ -127,6 +127,7 @@ Screen / Widgets  ⇄  StudyProvider  ⇄  DatabaseHelper  ⇄  SQLite
 - Android Studio พร้อม plugin **Flutter** และ **Dart**
 - Android SDK Platform 37 (ติดตั้งที่ *Settings → Languages & Frameworks → Android SDK*)
 - JDK 17
+- หรือโหลด app-release.apk ได้เลย
 
 ### ขั้นตอน
 
